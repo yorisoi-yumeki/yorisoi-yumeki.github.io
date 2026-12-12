@@ -323,7 +323,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 .strength-detail h4 { margin: 0 0 6px; font-size: clamp(1.05rem, 1rem + 0.3vw, 1.2rem); font-weight: 700; color: var(--blue-700); }
 .strength-detail p { margin: 0; font-size: 0.88rem; color: var(--text-600); }
 
-/* 「実績・経歴」内の各見出し（12年間の経験内容／考え方・強み／職務経歴・支援実績 等）が
+/* 「実績・経歴」内の各見出し（13年間の経験内容／考え方・強み／職務経歴・支援実績 等）が
    上のカード群に寄って見えないよう、ブロックごとに上の余白を確保して各見出しを自分の
    コンテンツ側に引き寄せる */
 #achievements .fade-target + .fade-target { margin-top: var(--sp-8); }
