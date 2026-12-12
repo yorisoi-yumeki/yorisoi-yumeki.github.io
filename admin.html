@@ -11,7 +11,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>管理画面（周囲の声・対応への声） | 杉田夢生</title>
+<title>管理画面（仕事仲間の声・対応への声） | 杉田夢生</title>
 <meta name="robots" content="noindex, nofollow">
 
 <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
@@ -161,7 +161,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <header class="hero" style="padding: var(--sp-6) 0;">
   <div class="container">
     <a class="hero-badge" href="index.html" style="display:inline-flex;"><span>杉田夢生 <span class="en">/ Sugita Yumeki</span></span></a>
-    <h1 style="max-width:100%;">「周囲の声」<br><span class="hl">管理画面</span></h1>
+    <h1 style="max-width:100%;">「仕事仲間の声」<br><span class="hl">管理画面</span></h1>
     <p class="hero-lede">
       掲載する推薦文の追加・編集・並び替えができるツールです。<br>
       サイトの見た目や内容には自動反映されません。「STEP 4」でGitHub側に反映すると初めて公開されます。<br>
@@ -176,7 +176,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="container" style="max-width: 780px;">
       <p class="section-label">Edit Page</p>
       <h2>ページ内の文章を編集する</h2>
-      <p>「周囲の声」以外の、トップページ全体の見出しや本文（強み・経歴・自己紹介など）を直接クリックして書き換えられるツールです。</p>
+      <p>「仕事仲間の声」以外の、トップページ全体の見出しや本文（強み・経歴・自己紹介など）を直接クリックして書き換えられるツールです。</p>
       <a class="btn btn-dark" href="index.html?edit=1" target="_blank" rel="noopener">ページ内の文章を編集する ✎</a>
       <p class="form-note" style="margin-top: var(--sp-2);">新しいタブでトップページが開き、文章をクリックするとその場で書き換えられます。編集後は画面右下の「変更をコードとして書き出す」から、GitHub側に反映してください（この管理画面とは別の仕組みです）。</p>
     </div>
@@ -199,7 +199,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <details style="margin-top: var(--sp-3);">
         <summary style="cursor:pointer; font-weight:700; font-size:0.9rem; color: var(--text-600);">自動取得がうまくいかない場合／設定がまだの場合は、貼り付けでも取り込めます</summary>
         <div style="margin-top: var(--sp-2);">
-          <p class="form-note">自動取得の初回設定（Apps Scriptの設置。README.md「④ 周囲からの声の追加・公開」参照）がまだの間は、こちらの貼り付け方式をご利用ください。Googleフォームの回答が集まる<strong>スプレッドシート</strong>を開き、ヘッダー行を含めて回答の行（A列〜F列：タイムスタンプ〜掲載について）を選択してコピー（Ctrl+C / ⌘+C）し、下のボックスに貼り付けてください。</p>
+          <p class="form-note">自動取得の初回設定（Apps Scriptの設置。README.md「④ 仕事仲間からの声の追加・公開」参照）がまだの間は、こちらの貼り付け方式をご利用ください。Googleフォームの回答が集まる<strong>スプレッドシート</strong>を開き、ヘッダー行を含めて回答の行（A列〜F列：タイムスタンプ〜掲載について）を選択してコピー（Ctrl+C / ⌘+C）し、下のボックスに貼り付けてください。</p>
           <div class="form-row">
             <label for="import-paste">スプレッドシートからコピーした内容を貼り付け</label>
             <textarea id="import-paste" rows="5" placeholder="スプレッドシートで行を選択してコピーし、ここに貼り付けてください（Ctrl+V / ⌘+V）"></textarea>
@@ -271,7 +271,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="container">
       <span class="section-label">PREVIEW</span>
       <h2>サイトでの見え方</h2>
-      <p>「掲載する」がオンの項目だけが、実際の「周囲からの声」セクションと同じ見た目で表示されます。</p>
+      <p>「掲載する」がオンの項目だけが、実際の「仕事仲間からの声」セクションと同じ見た目で表示されます。</p>
       <div class="testimonial-grid" id="admin-preview-grid"></div>
       <p id="admin-preview-empty" class="form-note" hidden>掲載する項目がまだありません。</p>
     </div>
@@ -316,7 +316,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <h2>「対応への声」を編集する（バックオフィス診断アンケート）</h2>
       <p>
         トップページの「対応への声」セクション（freeeバックオフィス診断アンケート・292件のうち、対応について抜粋した声）を編集するツールです。<br>
-        上の「周囲の声」とは別のデータ・別のファイル（<code>backoffice-survey-data.js</code>）です。継続的な回答フォームは無いため、STEP 1の自動取り込みに相当する機能はありません。
+        上の「仕事仲間の声」とは別のデータ・別のファイル（<code>backoffice-survey-data.js</code>）です。継続的な回答フォームは無いため、STEP 1の自動取り込みに相当する機能はありません。
       </p>
       <p class="admin-storage-note">
         こちらも入力内容は<strong>この端末のこのブラウザ内だけ</strong>に保存されます。編集後は一番下の「コードを生成」から、GitHub側に反映してください。

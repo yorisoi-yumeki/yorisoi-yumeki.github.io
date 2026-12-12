@@ -88,7 +88,7 @@
     });
   }
 
-  /* ---------------- 周囲の声カードの「もっと見る」展開 ----------------
+  /* ---------------- 仕事仲間の声カードの「もっと見る」展開 ----------------
    * initCareerExpander()と同型（testimonials.jsが7件目以降のカードに
    * .testimonial-extraを付与している前提）。 */
   function initTestimonialExpander() {
@@ -351,7 +351,7 @@
     updateButtonStates(); // 初期状態（すべて表示）でもaria-pressedを正しくセットしておく
   }
 
-  /* ---------------- 周囲からの声の絞り込み ----------------
+  /* ---------------- 仕事仲間からの声の絞り込み ----------------
    * career-filterと見た目・操作感を揃えるが、testimonials.jsが生成する
    * .testimonial-card は関係性・良かった点ともに固定の語彙ではないため
    * （良かった点は自由記述タグ）、career-filterのようにボタンを index.html に
