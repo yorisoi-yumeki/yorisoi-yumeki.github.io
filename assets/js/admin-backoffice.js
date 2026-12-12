@@ -2,7 +2,7 @@
  * admin-backoffice.js
  * admin.html（「対応への声」管理セクション）専用のスクリプト。
  *
- * admin.js（周囲の声）と同じ考え方：入力内容はブラウザのlocalStorageにのみ保存され、
+ * admin.js（仕事仲間の声）と同じ考え方：入力内容はブラウザのlocalStorageにのみ保存され、
  * どこにも送信されない。「コードを生成」ボタンでassets/js/backoffice-survey-data.jsの
  * 完全な置き換えコードを書き出し、それを運営者が手動でGitHub側に貼り付けて初めて
  * サイトに反映される。
