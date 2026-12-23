@@ -492,6 +492,20 @@ button.exp-bar-fill-label.is-jump {
 .career-detail-phase p { margin: 0 0 8px; font-size: 0.86rem; color: var(--text-600); }
 .career-detail ul { margin: 0; padding-left: 1.1em; font-size: 0.86rem; color: var(--text-600); }
 .career-detail li { margin-bottom: 6px; }
+/* 話題（成果・担当した内容・工夫したこと・評価されたこと）ごとの区切り。
+   小見出しと太字（career-topic-lead）だけを拾い読みしても要点が伝わるようにする */
+.career-topic { margin-top: var(--sp-2); }
+.career-topic h5 { display: flex; align-items: center; gap: 8px; margin: 0 0 6px; font-size: 0.86rem; font-weight: 700; color: var(--text-900); }
+.career-topic h5::before { content: ""; flex: none; width: 4px; height: 1.1em; border-radius: 2px; background: var(--blue-600); }
+.career-topic-lead { display: block; font-weight: 700; color: var(--text-900); }
+.career-topic li:last-child { margin-bottom: 0; }
+.career-topic--result { padding: 12px var(--sp-2); border-radius: var(--radius-s); background: var(--blue-100); }
+.career-topic--result ul { color: var(--text-900); }
+.career-topic--result .num-highlight { background: var(--surface); }
+.career-topic--work h5::before { background: var(--divider); }
+.career-topic--idea h5::before { background: var(--amber-700); }
+.career-topic--eval h5::before { background: var(--forest-700); }
+.career-topic--idea li + li, .career-topic--eval li + li { margin-top: 10px; }
 /* バックオフィス診断の声セクションへの導線（freeeカード内） */
 .career-detail-link { margin: var(--sp-2) 0 0; }
 .career-detail-link a { font-size: 0.86rem; font-weight: 700; color: var(--blue-600); }
