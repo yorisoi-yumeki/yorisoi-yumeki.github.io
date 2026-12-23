@@ -57,7 +57,10 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=Noto+Sans+JP:wght@400;700&amp;display=swap" rel="stylesheet">
 
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=20261223-2">
+
+<!-- 上のstyle.cssと、ページ末尾のmain.js / edit-mode.jsに付けた「?v=」は、更新後も古いファイルが
+     閲覧者のブラウザに残るのを防ぐための番号。これらを変更したら、番号も新しくすること。 -->
 
 <!-- GA4 イベント計測用dataLayerスクリプト -->
 <script>
@@ -673,7 +676,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <p class="testimonial-filter-empty" id="testimonial-filter-empty" hidden="">該当する声が見つかりませんでした。</p>
 
       <div class="testimonial-grid" id="testimonial-list"></div>
-      <button type="button" class="btn btn-secondary" id="testimonial-more-btn" style="margin-top: var(--sp-3)" hidden="">その他の声を見る（17件）</button>
+      <button type="button" class="btn btn-secondary" id="testimonial-more-btn" style="margin-top: var(--sp-3)" hidden="">すべての声を見る</button>
       <p id="testimonial-empty" class="form-note" hidden="">まだ声は届いていません。ぜひ最初の一言をお聞かせください。</p>
       <div class="testimonial-cta">
         <a class="btn btn-secondary" href="voice-form.html">一言メッセージを届ける ✎</a>
@@ -832,10 +835,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <script src="assets/js/backoffice-survey-data.js"></script>
 <script src="assets/js/backoffice-survey.js"></script>
 <script src="assets/js/contact-form.js"></script>
-<script src="assets/js/main.js"></script>
+<script src="assets/js/main.js?v=20261223-2"></script>
 <script src="assets/js/lightbox.js"></script>
 <script src="assets/js/career-timeline.js"></script>
-<script src="assets/js/edit-mode.js"></script>
+<script src="assets/js/edit-mode.js?v=20261223-2"></script>
 
 
 

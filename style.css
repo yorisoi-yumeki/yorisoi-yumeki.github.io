@@ -822,7 +822,7 @@ button.exp-bar-fill-label.is-jump {
 /* 3段目以降を初期非表示にする（付与はmain.jsのinitTestimonialExpander） */
 .testimonial-extra { display: none; }
 .testimonial-grid.is-expanded .testimonial-extra { display: block; }
-#testimonial-more-btn.is-hidden { display: none; }
+#testimonial-more-btn.is-hidden, #testimonial-more-btn[hidden] { display: none; }
 
 /* ---------- バックオフィス診断アンケート（対応への声） ---------- */
 /* 292件全体の定量サマリー。hero の .stat-bar と同じ構造だが、白背景セクション用に
@@ -895,19 +895,34 @@ button.exp-bar-fill-label.is-jump {
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: 4px var(--sp-2);
-  padding: var(--sp-2) var(--sp-3);
+  gap: 12px var(--sp-2);
+  padding: var(--sp-3);
   background: var(--surface);
-  border: 1px solid var(--divider);
+  border: 2px solid var(--blue-600);
   border-radius: var(--radius-m);
+  box-shadow: var(--shadow-card);
   cursor: pointer;
   list-style: none;
+  transition: background 150ms ease, box-shadow 150ms ease, transform 150ms ease;
 }
 .survey-voices > summary::-webkit-details-marker { display: none; }
-.survey-voices > summary:hover { border-color: var(--blue-500); }
+.survey-voices > summary:hover {
+  background: var(--blue-100);
+  box-shadow: var(--shadow-card-lg);
+  transform: translateY(-2px);
+}
 .survey-voices[open] > summary { margin-bottom: var(--sp-3); }
-.survey-voices-title { font-weight: 700; color: var(--text-900); }
-.survey-voices-hint { font-size: 0.86rem; font-weight: 700; color: var(--blue-600); }
+.survey-voices-title { font-size: clamp(1.2rem, 1.05rem + 0.7vw, 1.5rem); font-weight: 700; line-height: 1.5; color: var(--text-900); }
+.survey-voices-hint {
+  padding: 8px 20px;
+  border-radius: 999px;
+  background: var(--blue-600);
+  color: #fff;
+  font-size: 0.92rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.survey-voices > summary:hover .survey-voices-hint { background: var(--blue-700); }
 .survey-voices-hint::after { content: "詳細を見る ▼"; }
 .survey-voices[open] .survey-voices-hint::after { content: "閉じる ▲"; }
 
