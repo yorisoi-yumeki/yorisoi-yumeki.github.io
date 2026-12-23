@@ -892,6 +892,7 @@ button.exp-bar-fill-label.is-jump {
 /* 「どんな声が届いたか」以降の細かい内容は折りたたみ、クリックで開く */
 .survey-voices > summary {
   display: flex;
+  max-width: 46em; /* 上の.dual-mission（2枚並びのカード）と同じ幅 */
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
