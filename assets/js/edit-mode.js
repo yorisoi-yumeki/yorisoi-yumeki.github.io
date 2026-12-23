@@ -344,6 +344,8 @@
       // なく、データファイル（真の情報源）を更新しても書き出し済みの古い声がHTML側に
       // 残り続け、mainブランチへのマージ時にコンフリクトを起こす（実際に本セクション
       // 追加後、3回このコンフリクトが発生したための再発防止）。
+      var clonedSurveyVoices = clone.querySelector("#survey-voices");
+      if (clonedSurveyVoices) clonedSurveyVoices.removeAttribute("open");
       var clonedVoiceBars = clone.querySelector("#voice-theme-bars");
       if (clonedVoiceBars) clonedVoiceBars.innerHTML = "";
       var clonedVoiceBarsCaption = clone.querySelector("#voice-bars-caption");

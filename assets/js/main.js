@@ -18,6 +18,7 @@
   // setCareerFilterAxis("role", ["カスタマーサクセス"]) のように渡すと、他の軸の選択は
   // すべて解除したうえで、指定した軸をその値だけに絞り込む（ボタンのactive状態も連動）。
   var setCareerFilterAxis = function () {};
+  var refreshTestimonialExpander = function () {};
 
   /* 職務経歴カードのタグは軸ごとに data-method / data-role / data-skill / data-target /
    * data-stance / data-employment / data-audience-industry / data-audience-job という
@@ -89,16 +90,51 @@
   }
 
   /* ---------------- 仕事仲間の声カードの「もっと見る」展開 ----------------
-   * initCareerExpander()と同型（testimonials.jsが7件目以降のカードに
-   * .testimonial-extraを付与している前提）。 */
+   * 最初は2段分だけ表示する。1段の枚数は画面幅で変わる（PC3枚・スマホ1枚など）ため、
+   * 実際の列数を数えて、3段目以降のカードに .testimonial-extra を付ける。
+   * testimonials.js はadmin.htmlで生成し直すと丸ごと置き換わるため、この処理は
+   * そちらではなく、ここに置いておくこと（以前、置き換えで消えて全件表示になっていた）。 */
+  var TESTIMONIAL_VISIBLE_ROWS = 2;
+
   function initTestimonialExpander() {
     var btn = document.getElementById("testimonial-more-btn");
     var grid = document.getElementById("testimonial-list");
     if (!btn || !grid) return;
+    var cards = Array.prototype.slice.call(grid.querySelectorAll(".testimonial-card"));
+    if (!cards.length) return;
+
+    function update() {
+      var columns = window.getComputedStyle(grid).gridTemplateColumns.split(" ").length;
+      var limit = columns * TESTIMONIAL_VISIBLE_ROWS;
+      cards.forEach(function (card, i) {
+        card.classList.toggle("testimonial-extra", i >= limit);
+      });
+      btn.hidden = cards.length <= limit;
+      btn.textContent = grid.classList.contains("is-expanded")
+        ? "閉じる ▲"
+        : "その他の声を見る（" + (cards.length - limit) + "件）";
+    }
+
     btn.addEventListener("click", function () {
-      grid.classList.add("is-expanded");
-      btn.classList.add("is-hidden");
+      var expanded = grid.classList.toggle("is-expanded");
+      update();
+      // 閉じた時は一気にページが縮むため、このセクションの先頭へ戻す
+      if (!expanded) document.getElementById("testimonials").scrollIntoView({ block: "start" });
     });
+    window.addEventListener("resize", update);
+    // 絞り込みを解除した時に、main.js内のinitTestimonialFilter()から呼ばれる
+    refreshTestimonialExpander = update;
+    update();
+  }
+
+  /* ---------------- 「対応への声を見る」リンク → 折りたたみを開いてからジャンプ ---------------- */
+  function initSurveyDetailLinks() {
+    var detail = document.getElementById("survey-voices");
+    if (!detail) return;
+    document.querySelectorAll('a[href="#survey-voices"]').forEach(function (link) {
+      link.addEventListener("click", function () { detail.open = true; });
+    });
+    if (window.location.hash === "#survey-voices") detail.open = true;
   }
 
   /* ---------------- 「実績を積んできた企業」ロゴ → 経歴カードへジャンプ ----------------
@@ -483,12 +519,15 @@
         // （career-filter側のapplyVisibility()と同じ考え方）
         cards.forEach(function (card) { card.style.display = ""; });
         if (emptyMsg) emptyMsg.hidden = true;
+        if (moreBtn && moreBtn.classList.contains("is-hidden")) {
+          list.classList.remove("is-expanded");
+          moreBtn.classList.remove("is-hidden");
+          refreshTestimonialExpander();
+        }
         return;
       }
-      if (!list.classList.contains("is-expanded")) {
-        list.classList.add("is-expanded");
-        if (moreBtn) moreBtn.classList.add("is-hidden");
-      }
+      list.classList.add("is-expanded");
+      if (moreBtn) moreBtn.classList.add("is-hidden");
       var anyVisible = false;
       cards.forEach(function (card) {
         var match = cardMatchesFilters(card);
@@ -562,6 +601,7 @@
     initFadeIn();
     initCareerExpander();
     initTestimonialExpander();
+    initSurveyDetailLinks();
     initCareerFilter();
     initTestimonialFilter();
     initLogoJumpLinks();
