@@ -112,7 +112,7 @@
       btn.hidden = cards.length <= limit;
       btn.textContent = grid.classList.contains("is-expanded")
         ? "閉じる ▲"
-        : "その他の声を見る（" + (cards.length - limit) + "件）";
+        : "すべての声を見る（" + cards.length + "件）";
     }
 
     btn.addEventListener("click", function () {
