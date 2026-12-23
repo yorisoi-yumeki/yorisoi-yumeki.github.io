@@ -15,6 +15,7 @@
   --text-900: #10182B;
   --text-600: #55607A;
   --border: #E4E9F2;
+  --divider: #B9C5DB;    /* 話題（セクション）ごとの区切り線。カード枠の--borderより濃くする */
   --forest-700: #1F4D38; /* モスグリーン（「23区外」の「外」専用） */
   --forest-100: #E4F0E8; /* モスグリーンの薄いハイライト背景 */
   --amber-700: #B5730A;  /* Personalityの各項目ラベルの強調色（career-tagのamberと共通） */
@@ -85,7 +86,7 @@ p { margin: 0 0 var(--sp-2); max-width: 38em; color: var(--text-600); }
 }
 
 section { padding: var(--sp-8) 0; }
-section + section { border-top: 1px solid var(--border); }
+section + section { border-top: 2px solid var(--divider); }
 
 .section-label {
   display: inline-block;
@@ -818,7 +819,7 @@ button.exp-bar-fill-label.is-jump {
 .testimonial-meta { font-size: 0.8rem; color: var(--text-600); }
 .testimonial-cta { margin-top: var(--sp-3); }
 
-/* career-extra（経歴の「もっと見る」）と同じパターン。7件目以降を初期非表示にする */
+/* 3段目以降を初期非表示にする（付与はmain.jsのinitTestimonialExpander） */
 .testimonial-extra { display: none; }
 .testimonial-grid.is-expanded .testimonial-extra { display: block; }
 #testimonial-more-btn.is-hidden { display: none; }
@@ -887,6 +888,28 @@ button.exp-bar-fill-label.is-jump {
   .dual-mission { grid-template-columns: 1fr; }
   .dual-mission-join { justify-self: center; line-height: 1; }
 }
+
+/* 「どんな声が届いたか」以降の細かい内容は折りたたみ、クリックで開く */
+.survey-voices > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px var(--sp-2);
+  padding: var(--sp-2) var(--sp-3);
+  background: var(--surface);
+  border: 1px solid var(--divider);
+  border-radius: var(--radius-m);
+  cursor: pointer;
+  list-style: none;
+}
+.survey-voices > summary::-webkit-details-marker { display: none; }
+.survey-voices > summary:hover { border-color: var(--blue-500); }
+.survey-voices[open] > summary { margin-bottom: var(--sp-3); }
+.survey-voices-title { font-weight: 700; color: var(--text-900); }
+.survey-voices-hint { font-size: 0.86rem; font-weight: 700; color: var(--blue-600); }
+.survey-voices-hint::after { content: "詳細を見る ▼"; }
+.survey-voices[open] .survey-voices-hint::after { content: "閉じる ▲"; }
 
 /* テーマ別頻出グラフ：横棒1本＝1テーマ。件数の偏りが大きいため（最大34件・最小2件）、
    ラベル・件数・代表コメントはバーの「外」に置き、バー自体は比率の可視化に専念させる。
